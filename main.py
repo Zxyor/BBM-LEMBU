@@ -1798,7 +1798,7 @@ def main():
                         pilih_lama = st.selectbox("Alat Salah:", list_alat, key="ot"); input_baru = st.text_input("Nama Benar:", key="nt")
                         if st.button("Ganti Nama Alat"): 
                             cursor.execute(f"SELECT id FROM bbm_keluar WHERE nama_alat='{pilih_lama}' AND lokasi_id={lokasi_id}"); ids = [str(r[0]) for r in cursor.fetchall()]; ids_str = ",".join(ids)
-                            if ids: cursor.execute("UPDATE bbm_keluar SET nama_alat=%s WHERE nama_alat=%s AND lokasi_id={lokasi_id}", (input_baru, pilih_lama, lokasi_id)); cursor.execute("INSERT INTO log_aktivitas (lokasi_id, kategori, deskripsi, affected_ids) VALUES (%s, %s, %s, %s)", (lokasi_id, "GANTI NAMA ALAT", f"Mengubah '{pilih_lama}' menjadi '{input_baru}'", ids_str)); conn.commit(); st.success("Nama Diganti & Dicatat!"); st.rerun()
+                            if ids: cursor.execute("UPDATE bbm_keluar SET nama_alat=%s WHERE nama_alat=%s AND lokasi_id=%s", (input_baru, pilih_lama, lokasi_id)); cursor.execute("INSERT INTO log_aktivitas (lokasi_id, kategori, deskripsi, affected_ids) VALUES (%s, %s, %s, %s)", (lokasi_id, "GANTI NAMA ALAT", f"Mengubah '{pilih_lama}' menjadi '{input_baru}'", ids_str)); conn.commit(); st.success("Nama Diganti & Dicatat!"); st.rerun()
                 
                 with c2:
                     list_alat_for_unit = sorted(df_keluar_all['nama_alat'].unique().tolist()) if not df_keluar_all.empty else []
